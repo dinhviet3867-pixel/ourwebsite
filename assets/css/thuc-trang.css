@@ -1,0 +1,112 @@
+/* ---------- Trang Thực trạng ---------- */
+.sec-head{margin:0 0 24px}
+.sec-head h2{margin:0 0 6px}
+.sec-head p{margin:0;font-size:1.08rem;opacity:.8;max-width:64ch}
+.card{background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:24px;padding:24px}
+.when{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.note{font-size:.88rem;opacity:.7;margin:12px 0 0}
+
+/* 1. Tổng quan */
+.rhero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.rhero h1{font-weight:900;font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 20px;text-transform:uppercase}
+.rhero h1 span{color:var(--navy);display:block}
+.rhero .sub{font-size:clamp(1.05rem,1.6vw,1.3rem);margin:0 0 32px;max-width:40ch}
+.rhero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.rhero svg{width:100%;height:auto;max-height:62vh;display:block}
+
+/* 2. Số liệu tổng quan */
+.bigstats{margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bigstats div{background:var(--navy);color:var(--on-navy);border-radius:26px;padding:26px 24px;display:flex;flex-direction:column;min-height:240px}
+.bigstats div:nth-child(even){background:#0c3d75}
+.bigstats dd{order:1;margin:0;font-weight:900;font-size:clamp(2.4rem,4.2vw,3.6rem);line-height:1;letter-spacing:-.03em}
+.bigstats dd small{font-size:.42em;font-weight:800;letter-spacing:0;margin-left:4px;color:var(--pink)}
+.bigstats dt{order:2;margin:16px 0 0;font-weight:800;font-size:1.05rem;line-height:1.35}
+.bigstats .when{order:3;margin-top:auto;padding-top:16px}
+
+/* Biểu đồ chung */
+.chart-title{margin:0 0 4px;font-size:1.05rem;font-weight:900}
+.chart-sub{margin:0 0 18px;font-size:.88rem;opacity:.7}
+.tablev{margin-top:14px;font-size:.9rem}
+.tablev summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.tablev table{margin-top:8px;border-collapse:collapse;width:100%}
+.tablev th,.tablev td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+.tablev td:last-child,.tablev th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tt{position:fixed;z-index:80;pointer-events:none;background:var(--navy);color:var(--on-navy);padding:8px 12px;border-radius:10px;font-size:.88rem;line-height:1.35;box-shadow:0 10px 24px rgba(7,45,89,.3);opacity:0;transition:opacity .12s;max-width:260px}
+.tt.show{opacity:1}
+.tt b{display:block;font-size:1.05rem}
+
+/* 3. Nguyên nhân tai nạn: thanh ngang */
+.twocol{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:stretch}
+.hbars{position:relative;list-style:none;margin:0;padding:0 0 26px;display:grid;gap:10px}
+.hbars .grid{position:absolute;inset:0 64px 0 var(--lab);pointer-events:none}
+.hbars .grid i{position:absolute;top:0;bottom:22px;border-left:1px solid rgba(7,45,89,.12)}
+.hbars .grid span{position:absolute;bottom:0;transform:translateX(-50%);font-size:.75rem;opacity:.6;font-style:normal}
+.hbars li{display:grid;grid-template-columns:var(--lab) 1fr;align-items:center;gap:0;position:relative}
+.hbars .lab{font-size:.92rem;font-weight:500;padding-right:12px;line-height:1.25}
+.hbars .track{position:relative;height:26px;display:flex;align-items:center;gap:8px;outline:none;padding-right:64px}
+.hbars .fill{flex:none;height:100%;background:var(--navy);border-radius:0 4px 4px 0;min-width:2px;transition:filter .15s}
+.hbars li.top .fill{background:var(--pink)}
+.hbars .val{font-weight:800;font-size:.92rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hbars .track:hover .fill,.hbars .track:focus-visible .fill{filter:brightness(1.25)}
+.insight{display:flex;flex-direction:column;justify-content:center}
+.insight .big{font-weight:900;font-size:clamp(2.6rem,4.6vw,3.8rem);line-height:1;color:var(--pink);letter-spacing:-.03em}
+.insight h3{margin:8px 0 12px;font-size:1.2rem;font-weight:900}
+.insight p{margin:0}
+.insight p+p{margin-top:12px}
+
+/* 4. Phương tiện cá nhân: waffle */
+.veh{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(340px,80vw);aspect-ratio:1}
+.waffle i{border-radius:4px;background:var(--navy)}
+.waffle i.rest{background:transparent;border:1.5px dashed rgba(7,45,89,.35)}
+.legend{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;background:var(--navy);flex:none}
+.legend i.rest{background:transparent;border:1.5px dashed rgba(7,45,89,.5)}
+.legend i.pink{background:var(--pink)}
+.veh .hero-num{font-weight:900;font-size:clamp(3rem,7vw,5.6rem);line-height:1;letter-spacing:-.04em;margin:0}
+.veh .hero-num small{font-size:.32em;font-weight:800;letter-spacing:0;display:block;margin-top:6px}
+.veh .src{font-size:.85rem;opacity:.7;margin:6px 0 18px}
+.veh p{margin:0 0 12px}
+
+/* 5. Giao thông công cộng: cột */
+.vbars{position:relative;height:300px;margin:8px 0 34px 40px;display:flex;align-items:flex-end;justify-content:space-around;gap:16px;border-bottom:1.5px solid rgba(7,45,89,.4)}
+.vbars .grid i{position:absolute;left:0;right:0;border-top:1px solid rgba(7,45,89,.12)}
+.vbars .grid span{position:absolute;left:-40px;width:32px;text-align:right;transform:translateY(-50%);font-size:.75rem;opacity:.6}
+.vbars .col{position:relative;width:min(96px,22%);height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;outline:none}
+.vbars .fill{width:100%;background:var(--navy);border-radius:4px 4px 0 0;transition:filter .15s}
+.vbars .col.current .fill{background:var(--pink)}
+.vbars .col:hover .fill,.vbars .col:focus-visible .fill{filter:brightness(1.2)}
+.vbars .val{font-weight:900;font-size:1.15rem;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.vbars .lab{position:absolute;top:100%;margin-top:8px;font-size:.9rem;font-weight:800;white-space:nowrap}
+.gap-note{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}
+.gap-note b{flex:none;background:var(--pink);color:#fff;border-radius:14px;padding:8px 12px;font-weight:900;font-size:1.1rem;white-space:nowrap}
+
+/* 6. Hạ tầng */
+.infra{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center}
+.infra .bigstats{grid-template-columns:1fr 1fr;margin:0 0 16px}
+.infra .bigstats div{min-height:0}
+.infra svg{width:100%;height:auto;max-height:56vh;display:block;border-radius:28px}
+
+/* 7. Thách thức */
+.chal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.chal li{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:24px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.chal .ic{width:56px;height:56px;border-radius:16px;background:var(--navy);display:grid;place-items:center}
+.chal li:nth-child(even) .ic{background:var(--pink)}
+.chal .ic svg{width:32px;height:32px}
+.chal .no{font-weight:900;font-size:.8rem;letter-spacing:.1em;color:var(--pink)}
+.chal h3{margin:0;font-size:1.15rem;font-weight:900;line-height:1.25}
+.chal p{margin:0;font-size:.95rem}
+.sources{margin:24px 0 0;font-size:.85rem;opacity:.75}
+
+@media (max-width:1000px){
+  .bigstats,.chal{grid-template-columns:repeat(2,1fr)}
+  .twocol,.infra,.rhero{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .veh{grid-template-columns:1fr}
+  .waffle{margin:0 auto}
+  .hbars{--lab:130px!important}
+  .bigstats div{min-height:0}
+}
+@media (max-width:480px){.bigstats,.chal,.infra .bigstats{grid-template-columns:1fr}}

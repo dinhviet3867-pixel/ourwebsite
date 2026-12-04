@@ -1,7 +1,13 @@
-/* ---------- Thực trạng (chờ nội dung) ---------- */
-.pending{border:2px dashed rgba(7,45,89,.3);border-radius:28px;min-height:min(46vh,420px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;background:rgba(255,255,255,.35)}
-.pending-badge{background:var(--pink);color:#fff;font-weight:800;border-radius:999px;padding:6px 18px;font-size:.9rem}
-.pending p{margin:0;max-width:46ch;font-size:1.1rem;opacity:.8}
+/* ---------- Thực trạng (tóm tắt ở trang chính) ---------- */
+.r-teaser{margin:-8px 0 28px;font-size:1.1rem;max-width:62ch;opacity:.85}
+.r-mini{margin:0 0 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.r-mini div{background:rgba(255,255,255,.65);border:1px solid var(--line);border-top:5px solid var(--pink);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column}
+.r-mini div:nth-child(even){border-top-color:var(--navy)}
+.r-mini dt{order:2;font-weight:500;font-size:.95rem;line-height:1.35}
+.r-mini dd{order:1;margin:0 0 6px;font-size:1rem;font-weight:800;color:var(--navy)}
+.r-mini dd b{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;color:var(--text);letter-spacing:-.02em}
+.r-mini small{order:3;margin-top:8px;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+@media (max-width:900px){.r-mini{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- Kế hoạch giao tiếp nhóm ---------- */
 #ke-hoach-giao-tiep h2{margin-bottom:8px}

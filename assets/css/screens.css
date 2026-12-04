@@ -1,0 +1,23 @@
+/* Dùng chung cho các trang chia mục full-screen (index.html, thuc-trang.html) */
+
+/* ---------- Mỗi mục là một màn hình riêng ---------- */
+@media (min-width:801px) and (min-height:620px){html{scroll-snap-type:y mandatory}}
+@media (max-width:800px),(max-height:619px){html{scroll-snap-type:y proximity}}
+.screen{min-height:100vh;min-height:100svh;padding:calc(var(--nav-h) + 32px) 0 40px;display:flex;align-items:center;scroll-snap-align:start;position:relative}
+.screen>.wrap{width:100%}
+@media (max-width:800px){.screen{padding-top:calc(var(--nav-h) + 24px)}}
+
+/* Chấm điều hướng bên phải */
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
+.dots a{width:12px;height:12px;border-radius:50%;background:rgba(7,45,89,.25);display:block;position:relative;transition:transform .2s,background .2s}
+.dots a.on{background:var(--pink);transform:scale(1.35)}
+.dots a span{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--navy);color:var(--on-navy);font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span,.dots a:focus-visible span{opacity:1}
+@media (max-width:900px){.dots{display:none}}
+
+/* Khối nền xanh đậm */
+.panel{background:var(--navy);color:var(--on-navy);border-radius:32px;padding:clamp(28px,5vw,64px)}
+
+/* Mục cuối + footer */
+.last{flex-direction:column;justify-content:center}
+footer{width:100%;max-width:1180px;margin:0 auto;padding:24px 24px 0;font-size:.95rem}

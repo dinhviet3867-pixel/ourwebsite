@@ -69,9 +69,68 @@ const DATA = {
     { h: "Mục tiêu", p: "Nâng cao nhận thức và hình thành thói quen tham gia giao thông an toàn cho mọi người xung quanh." },
     { h: "Cách làm", p: "Tìm hiểu quy định, chia sẻ thông tin dễ nhớ, truyền thông và nhắc nhau cùng thực hiện." }
   ],
+  /* Trang Thực trạng (thuc-trang.html) + phần tóm tắt ở trang chính */
   reality: {
-    title: "Thực trạng an toàn giao thông",
-    note: "Nhóm đang tổng hợp số liệu và thông tin cho mục này. Nội dung sẽ được cập nhật sớm."
+    title: "Thực trạng giao thông Việt Nam",
+    subtitle: "Bức tranh toàn cảnh về giao thông Việt Nam thông qua những số liệu và thống kê nổi bật.",
+    teaser: "Tai nạn, phương tiện cá nhân, giao thông công cộng và hạ tầng: những con số cho thấy vì sao an toàn giao thông là vấn đề cấp thiết.",
+    stats: [
+      { v: "18.371", unit: "vụ", k: "Tai nạn giao thông", t: "Năm 2025" },
+      { v: "10.337", unit: "người", k: "Tử vong do tai nạn giao thông", t: "Năm 2025" },
+      { v: "~9,5", unit: "triệu", k: "Phương tiện đăng ký tại TP.HCM", t: "Năm 2024" },
+      { v: "17,8", unit: "%", k: "Tỷ lệ đáp ứng nhu cầu vận tải công cộng tại Hà Nội", t: "Hiện trạng" }
+    ],
+    causes: {
+      title: "Nguyên nhân gây tai nạn giao thông",
+      note: "Biểu đồ thể hiện 6 nguyên nhân nổi bật; các nguyên nhân khác không được thể hiện.",
+      items: [
+        { k: "Không chú ý quan sát", v: 31.29 },
+        { k: "Đi sai làn đường", v: 13.94 },
+        { k: "Vi phạm quy định khi chuyển hướng", v: 11.63 },
+        { k: "Vượt sai quy định", v: 4.50 },
+        { k: "Không giữ khoảng cách an toàn", v: 3.57 },
+        { k: "Vi phạm tốc độ", v: 3.55 }
+      ],
+      text: "“Không chú ý quan sát” là nguyên nhân hàng đầu, cao hơn gấp đôi nguyên nhân đứng thứ hai. Ba nguyên nhân đầu tiên đều liên quan đến ý thức và kỹ năng của người điều khiển phương tiện, cho thấy phần lớn tai nạn có thể phòng tránh nếu người tham gia giao thông tập trung và tuân thủ luật."
+    },
+    vehicles: {
+      title: "Phương tiện cá nhân",
+      share: 90,
+      shareLabel: "trên 90%",
+      source: "Theo số liệu được Ngân hàng Thế giới dẫn lại",
+      text: [
+        "Xe máy chiếm trên 90% tổng số phương tiện cơ giới tại Việt Nam. Đây là phương tiện linh hoạt, chi phí thấp và phù hợp với đường phố nhỏ hẹp, nên trở thành lựa chọn mặc định của phần lớn người dân.",
+        "Sự phụ thuộc lớn vào phương tiện cá nhân khiến lưu lượng xe trên đường đô thị luôn ở mức cao, đặc biệt vào giờ cao điểm. Hạ tầng đường sá, bãi đỗ xe và nút giao phải gánh áp lực ngày càng lớn, đồng thời làm tăng nguy cơ va chạm giữa các phương tiện."
+      ]
+    },
+    transit: {
+      title: "Giao thông công cộng tại Hà Nội",
+      items: [
+        { k: "Hiện trạng", v: 17.8, current: true },
+        { k: "Mục tiêu thấp", v: 50 },
+        { k: "Mục tiêu cao", v: 55 }
+      ],
+      text: [
+        "Vận tải công cộng tại Hà Nội hiện mới đáp ứng 17,8% nhu cầu đi lại, chưa bằng một nửa mục tiêu thấp (50%).",
+        "Để đạt mục tiêu thấp, tỷ lệ đáp ứng cần tăng thêm 32,2 điểm phần trăm, tức gần gấp 2,8 lần hiện nay. Khoảng cách này cho thấy người dân vẫn phải dựa chủ yếu vào phương tiện cá nhân."
+      ]
+    },
+    infra: {
+      title: "Hạ tầng giao thông",
+      t: "Năm 2024",
+      stats: [
+        { v: "309.700", unit: "km", k: "Tổng chiều dài mạng lưới đường bộ" },
+        { v: "1.600", unit: "km", k: "Chiều dài đường cao tốc" }
+      ],
+      text: "Đường cao tốc mới chiếm khoảng 0,5% tổng chiều dài mạng lưới đường bộ. Phần lớn lưu lượng vẫn dồn lên quốc lộ, tỉnh lộ và đường đô thị, nơi xe máy, ô tô và xe tải cùng chia sẻ mặt đường."
+    },
+    challenges: [
+      { icon: "jam", k: "Ùn tắc giao thông", v: "Lượng phương tiện cá nhân lớn dồn vào đường đô thị, nhất là giờ cao điểm, gây ùn tắc kéo dài và lãng phí thời gian đi lại." },
+      { icon: "road", k: "Hạ tầng chưa đồng bộ", v: "Mạng lưới đường cao tốc còn ngắn so với tổng chiều dài đường bộ; nhiều tuyến đường và nút giao chưa theo kịp tốc độ tăng phương tiện." },
+      { icon: "bus", k: "Giao thông công cộng chưa đáp ứng nhu cầu", v: "Vận tải công cộng tại Hà Nội mới đáp ứng 17,8% nhu cầu, còn xa mục tiêu 50–55%, khiến người dân chưa thể rời bỏ xe cá nhân." },
+      { icon: "air", k: "Ô nhiễm môi trường", v: "Khí thải và tiếng ồn từ số lượng lớn phương tiện cá nhân ảnh hưởng đến chất lượng không khí và sức khỏe người dân đô thị." }
+    ],
+    sources: []   // Thêm nguồn số liệu tại đây, ví dụ: { k: "Tên nguồn", href: "https://..." }
   },
 
   /* Phần III – Kế hoạch giao tiếp nhóm (theo Hợp đồng thành lập nhóm) */

@@ -7,21 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;800;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/screens.css">
 <link rel="stylesheet" href="assets/css/sections.css">
 <style>
-/* ---------- Mỗi mục là một màn hình riêng ---------- */
-@media (min-width:801px) and (min-height:620px){html{scroll-snap-type:y mandatory}}
-@media (max-width:800px),(max-height:619px){html{scroll-snap-type:y proximity}}
-.screen{min-height:100vh;min-height:100svh;padding:calc(var(--nav-h) + 32px) 0 40px;display:flex;align-items:center;scroll-snap-align:start;position:relative}
-.screen>.wrap{width:100%}
-
-/* Chấm điều hướng bên phải */
-.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
-.dots a{width:12px;height:12px;border-radius:50%;background:rgba(7,45,89,.25);display:block;position:relative;transition:transform .2s,background .2s}
-.dots a.on{background:var(--pink);transform:scale(1.35)}
-.dots a span{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--navy);color:var(--on-navy);font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
-.dots a:hover span,.dots a:focus-visible span{opacity:1}
-@media (max-width:900px){.dots{display:none}}
 
 /* Hero */
 .hero p.lead{font-weight:500;margin:0 0 20px;font-size:1.15rem}
@@ -34,7 +22,6 @@
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* Thông tin nhóm */
-.panel{background:var(--navy);color:var(--on-navy);border-radius:32px;padding:clamp(28px,5vw,64px)}
 .info{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,64px);align-items:start}
 .info .about{font-size:clamp(1.1rem,1.8vw,1.35rem);margin:0 0 28px}
 .info .eyebrow{color:var(--pink)}
@@ -155,8 +142,6 @@ dialog.zoom::backdrop{background:rgba(7,45,89,.88)}
 .message blockquote{margin:0;font-size:clamp(1.8rem,5vw,3.6rem);font-weight:900;line-height:1.2;max-width:22ch;letter-spacing:-.02em}
 .message ul{margin:40px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px}
 .message li{border:1.5px solid var(--on-navy);border-radius:999px;padding:8px 18px}
-.last{flex-direction:column;justify-content:center}
-footer{width:100%;max-width:1180px;margin:0 auto;padding:24px 24px 0;font-size:.95rem}
 
 @media (max-width:800px){
   .info{grid-template-columns:1fr}
@@ -235,10 +220,9 @@ footer{width:100%;max-width:1180px;margin:0 auto;padding:24px 24px 0;font-size:.
     <div class="wrap">
       <span class="eyebrow">Thực trạng</span>
       <h2 id="rTitle"></h2>
-      <div class="pending">
-        <span class="pending-badge">Đang cập nhật</span>
-        <p id="rNote"></p>
-      </div>
+      <p class="r-teaser" id="rNote"></p>
+      <dl class="r-mini" id="rStats"></dl>
+      <a class="btn" href="thuc-trang.html">Xem toàn bộ thực trạng →</a>
     </div>
   </section>
 
@@ -361,7 +345,8 @@ if (P.video.href === "#") $("pVideo").addEventListener("click", e => e.preventDe
 
 /* ----- Thực trạng (chờ nội dung) ----- */
 $("rTitle").textContent = DATA.reality.title;
-$("rNote").textContent = DATA.reality.note;
+$("rNote").textContent = DATA.reality.teaser;
+$("rStats").innerHTML = DATA.reality.stats.map(s => `<div><dt>${s.k}</dt><dd><b>${s.v}</b> ${s.unit}</dd><small>${s.t}</small></div>`).join("");
 
 /* ----- Kế hoạch giao tiếp nhóm ----- */
 const CM = DATA.comm;

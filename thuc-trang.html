@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thực trạng giao thông Việt Nam – Nhóm 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/screens.css">
+<link rel="stylesheet" href="assets/css/thuc-trang.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Điều hướng">
+  <div class="wrap">
+    <b><a href="index.html"><img class="logo" src="assets/brand/logo.png" alt="Logo nhóm The Flexperts"><span><span id="teamName"></span><small id="teamAlias"></small></span></a></b>
+    <div class="links">
+      <a href="index.html#thong-tin-nhom">Thông tin nhóm</a>
+      <a href="index.html#thanh-vien">Thành viên</a>
+      <a href="index.html#de-tai">Đề tài</a>
+      <a href="thuc-trang.html" class="on" aria-current="page">Thực trạng</a>
+      <a href="index.html#san-pham">Sản phẩm</a>
+      <a href="index.html#ke-hoach-giao-tiep">Kế hoạch giao tiếp</a>
+      <a href="index.html#hop-dong">Hợp đồng</a>
+      <a href="index.html#thong-diep">Thông điệp</a>
+    </div>
+  </div>
+</nav>
+
+<nav class="dots" id="dots" aria-label="Chuyển nhanh giữa các phần"></nav>
+<div class="tt" id="tt" role="tooltip"></div>
+
+<main>
+  <!-- 1. Tổng quan -->
+  <header class="screen" id="tong-quan" data-label="Tổng quan">
+    <div class="wrap rhero">
+      <div>
+        <span class="eyebrow">Thực trạng</span>
+        <h1 id="rTitle"></h1>
+        <p class="sub" id="rSub"></p>
+        <div class="cta">
+          <a class="btn" href="#so-lieu">Xem số liệu</a>
+          <a class="btn ghost" href="index.html#thuc-trang">← Về trang chủ</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 600 460" role="img" aria-label="Minh hoạ đường phố đông xe máy, ô tô và xe buýt">
+        <defs>
+          <clipPath id="hc"><rect width="600" height="460" rx="36"/></clipPath>
+          <g id="mb">
+            <circle cx="0" cy="0" r="11" fill="none" stroke="#DBF2FC" stroke-width="4"/>
+            <circle cx="46" cy="0" r="11" fill="none" stroke="#DBF2FC" stroke-width="4"/>
+            <path d="M0 0 L16 -14 L36 -14 L46 0" fill="none" stroke="#DBF2FC" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M18 -16 L22 -38 L32 -38 L34 -16 Z" fill="#FD6E88"/>
+            <circle cx="28" cy="-48" r="10" fill="#FD6E88"/>
+            <path d="M18 -50 Q28 -64 38 -50 Z" fill="#000"/>
+          </g>
+        </defs>
+        <g clip-path="url(#hc)">
+          <rect width="600" height="460" fill="#BFE6F7"/>
+          <circle cx="470" cy="90" r="46" fill="#FD6E88" opacity=".85"/>
+          <!-- skyline -->
+          <g fill="#0c3d75">
+            <rect x="20" y="120" width="70" height="200"/><rect x="100" y="80" width="56" height="240"/>
+            <rect x="166" y="150" width="80" height="170"/><rect x="256" y="60" width="62" height="260"/>
+            <rect x="328" y="130" width="74" height="190"/><rect x="412" y="170" width="60" height="150"/>
+            <rect x="482" y="110" width="90" height="210"/>
+          </g>
+          <g fill="#DBF2FC" opacity=".55">
+            <rect x="32" y="140" width="12" height="14"/><rect x="58" y="140" width="12" height="14"/><rect x="32" y="170" width="12" height="14"/><rect x="58" y="200" width="12" height="14"/>
+            <rect x="112" y="100" width="10" height="14"/><rect x="134" y="100" width="10" height="14"/><rect x="112" y="130" width="10" height="14"/><rect x="134" y="160" width="10" height="14"/><rect x="112" y="190" width="10" height="14"/>
+            <rect x="268" y="80" width="12" height="14"/><rect x="294" y="80" width="12" height="14"/><rect x="268" y="110" width="12" height="14"/><rect x="294" y="140" width="12" height="14"/><rect x="268" y="170" width="12" height="14"/><rect x="294" y="200" width="12" height="14"/>
+            <rect x="342" y="150" width="12" height="14"/><rect x="372" y="150" width="12" height="14"/><rect x="342" y="180" width="12" height="14"/>
+            <rect x="498" y="130" width="14" height="14"/><rect x="528" y="130" width="14" height="14"/><rect x="498" y="160" width="14" height="14"/><rect x="528" y="190" width="14" height="14"/>
+          </g>
+          <!-- road -->
+          <rect y="300" width="600" height="160" fill="#072D59"/>
+          <rect y="300" width="600" height="8" fill="#0c3d75"/>
+          <g fill="#DBF2FC" opacity=".7"><rect x="10" y="378" width="46" height="6" rx="3"/><rect x="96" y="378" width="46" height="6" rx="3"/><rect x="182" y="378" width="46" height="6" rx="3"/><rect x="268" y="378" width="46" height="6" rx="3"/><rect x="354" y="378" width="46" height="6" rx="3"/><rect x="440" y="378" width="46" height="6" rx="3"/><rect x="526" y="378" width="46" height="6" rx="3"/></g>
+          <!-- bus -->
+          <g transform="translate(330 300)">
+            <rect x="0" y="0" width="190" height="66" rx="12" fill="#FD6E88"/>
+            <g fill="#DBF2FC"><rect x="12" y="10" width="30" height="24" rx="4"/><rect x="50" y="10" width="30" height="24" rx="4"/><rect x="88" y="10" width="30" height="24" rx="4"/><rect x="126" y="10" width="30" height="24" rx="4"/><rect x="164" y="10" width="18" height="40" rx="4"/></g>
+            <circle cx="40" cy="68" r="13" fill="#000"/><circle cx="40" cy="68" r="5" fill="#DBF2FC"/>
+            <circle cx="150" cy="68" r="13" fill="#000"/><circle cx="150" cy="68" r="5" fill="#DBF2FC"/>
+          </g>
+          <!-- car -->
+          <g transform="translate(70 318)">
+            <path d="M0 40 L10 14 Q16 2 30 2 L86 2 Q100 2 108 16 L122 22 Q130 26 130 36 L130 44 L0 44 Z" fill="#DBF2FC"/>
+            <path d="M24 8 L40 8 L40 22 L16 22 Z M48 8 L84 8 Q92 8 98 20 L48 22 Z" fill="#0c3d75"/>
+            <circle cx="28" cy="46" r="11" fill="#000"/><circle cx="104" cy="46" r="11" fill="#000"/>
+          </g>
+          <use href="#mb" x="40" y="424"/><use href="#mb" x="130" y="416"/><use href="#mb" x="215" y="428"/>
+          <use href="#mb" x="300" y="420"/><use href="#mb" x="390" y="430"/><use href="#mb" x="476" y="418"/>
+          <use href="#mb" x="250" y="368" opacity=".9"/><use href="#mb" x="548" y="426"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <!-- 2. Số liệu tổng quan -->
+  <section class="screen" id="so-lieu" data-label="Số liệu tổng quan">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Số liệu tổng quan</span>
+        <h2>Những con số biết nói</h2>
+        <p>Bốn chỉ số cho thấy quy mô của tai nạn, mật độ phương tiện và khoảng trống của giao thông công cộng.</p>
+      </div>
+      <dl class="bigstats" id="bigStats"></dl>
+    </div>
+  </section>
+
+  <!-- 3. Tai nạn giao thông -->
+  <section class="screen" id="tai-nan" data-label="Tai nạn giao thông">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Tai nạn giao thông</span>
+        <h2 id="cTitle"></h2>
+      </div>
+      <div class="twocol">
+        <figure class="card" style="margin:0">
+          <p class="chart-title">Tỷ lệ theo nguyên nhân (%)</p>
+          <p class="chart-sub" id="cNote"></p>
+          <ul class="hbars" id="hbars" style="--lab:240px"></ul>
+          <details class="tablev"><summary>Xem dạng bảng</summary><table id="cTable"></table></details>
+        </figure>
+        <div class="card insight">
+          <span class="big" id="cTop"></span>
+          <h3 id="cTopLabel"></h3>
+          <p id="cText"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Phương tiện cá nhân -->
+  <section class="screen" id="phuong-tien" data-label="Phương tiện cá nhân">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Phương tiện cá nhân</span>
+        <h2>Quốc gia của xe máy</h2>
+      </div>
+      <div class="veh">
+        <figure style="margin:0">
+          <div class="waffle" id="waffle" role="img"></div>
+          <ul class="legend">
+            <li><i></i>Xe máy</li>
+            <li><i class="rest"></i>Phần còn lại (không phân tích)</li>
+          </ul>
+        </figure>
+        <div>
+          <p class="hero-num" id="vNum"></p>
+          <p class="src" id="vSrc"></p>
+          <div id="vText"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Giao thông công cộng -->
+  <section class="screen" id="cong-cong" data-label="Giao thông công cộng">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Giao thông công cộng</span>
+        <h2 id="tTitle"></h2>
+      </div>
+      <div class="twocol">
+        <figure class="card" style="margin:0">
+          <p class="chart-title">Tỷ lệ đáp ứng nhu cầu vận tải công cộng tại Hà Nội (%)</p>
+          <ul class="legend" style="margin:0 0 14px"><li><i class="pink"></i>Hiện trạng</li><li><i></i>Mục tiêu</li></ul>
+          <div class="vbars" id="vbars"></div>
+          <details class="tablev"><summary>Xem dạng bảng</summary><table id="tTable"></table></details>
+        </figure>
+        <div class="card insight">
+          <h3>Nhận xét</h3>
+          <div id="tText"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Hạ tầng -->
+  <section class="screen" id="ha-tang" data-label="Hạ tầng giao thông">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Hạ tầng giao thông</span>
+        <h2 id="iTitle"></h2>
+      </div>
+      <div class="infra">
+        <div>
+          <dl class="bigstats" id="iStats"></dl>
+          <div class="card"><p style="margin:0" id="iText"></p></div>
+        </div>
+        <svg viewBox="0 0 520 380" role="img" aria-label="Minh hoạ đường cao tốc và cầu vượt">
+          <rect width="520" height="380" fill="#BFE6F7"/>
+          <path d="M0 210 Q130 150 260 190 T520 170 L520 380 L0 380 Z" fill="#9fd3ea"/>
+          <circle cx="90" cy="80" r="34" fill="#FD6E88" opacity=".85"/>
+          <!-- đường cao tốc phối cảnh -->
+          <path d="M230 200 L290 200 L470 380 L50 380 Z" fill="#072D59"/>
+          <path d="M235 200 L240 200 L110 380 L90 380 Z" fill="#DBF2FC" opacity=".8"/>
+          <path d="M285 200 L280 200 L430 380 L410 380 Z" fill="#DBF2FC" opacity=".8"/>
+          <g fill="#FD6E88"><path d="M258 206 L262 206 L263 222 L257 222 Z"/><path d="M256 236 L264 236 L266 262 L254 262 Z"/><path d="M253 282 L267 282 L270 318 L250 318 Z"/><path d="M249 340 L271 340 L275 380 L245 380 Z"/></g>
+          <!-- cầu vượt -->
+          <path d="M0 150 L520 150 L520 172 L0 172 Z" fill="#0c3d75"/>
+          <rect x="0" y="144" width="520" height="8" fill="#DBF2FC" opacity=".6"/>
+          <rect x="120" y="172" width="18" height="60" fill="#0c3d75"/><rect x="382" y="172" width="18" height="60" fill="#0c3d75"/>
+          <!-- biển báo -->
+          <g transform="translate(380 40)"><rect width="112" height="56" rx="8" fill="#0c3d75"/><rect x="6" y="6" width="100" height="44" rx="5" fill="none" stroke="#DBF2FC" stroke-width="2"/><text x="56" y="34" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="900" font-size="17" fill="#DBF2FC">CAO TỐC</text><rect x="50" y="56" width="8" height="48" fill="#0c3d75"/></g>
+          <!-- xe trên cao tốc -->
+          <g transform="translate(196 300)"><rect width="44" height="26" rx="6" fill="#FD6E88"/><rect x="6" y="4" width="32" height="10" rx="3" fill="#DBF2FC"/></g>
+          <g transform="translate(292 250) scale(.7)"><rect width="44" height="26" rx="6" fill="#DBF2FC"/><rect x="6" y="4" width="32" height="10" rx="3" fill="#0c3d75"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Thách thức -->
+  <section class="screen last" id="thach-thuc" data-label="Thách thức">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Những thách thức chính</span>
+        <h2>4 vấn đề cần giải quyết</h2>
+      </div>
+      <ol class="chal" id="chal"></ol>
+      <p class="sources" id="sources" hidden></p>
+    </div>
+    <footer id="foot"></footer>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/thuc-trang.js"></script>
+</body>
+</html>
