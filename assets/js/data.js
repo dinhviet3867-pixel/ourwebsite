@@ -155,7 +155,7 @@ const DATA = {
     tag: "Sản phẩm của nhóm",
     name: "Mũ Chất – Mũ bảo hiểm thông minh",
     desc: "Mũ bảo hiểm 3/4 đầu tích hợp camera hành trình và đèn cảnh báo, giúp người lái an toàn hơn và có bằng chứng khi cần.",
-    soon: "Sắp ra mắt",
+    soon: "Sắp ra mắt!!",
     video: { text: "Xem video giới thiệu", href: "#" },   // TODO: thay "#" bằng link video
     pins: [
       { x: 42, y: 6, t: "Camera hành trình và đèn LED cảnh báo trên đỉnh mũ" },
