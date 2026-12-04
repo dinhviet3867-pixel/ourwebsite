@@ -359,15 +359,9 @@ $("quote").textContent = "“" + DATA.quote + "”";
 $("actions").innerHTML = DATA.actions.map(a => `<li>${a}</li>`).join("");
 $("foot").textContent = DATA.foot;
 
-/* ----- Thanh điều hướng + chấm: đánh dấu mục đang xem ----- */
-const screens = [...document.querySelectorAll(".screen")];
-$("dots").innerHTML = screens.map(s => `<a href="#${s.id}" aria-label="${s.dataset.label}"><span>${s.dataset.label}</span></a>`).join("");
-let currentScreen = screens[0].id;
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) currentScreen = e.target.id; });
-  document.querySelectorAll("#links a, #dots a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + currentScreen));
-}, { threshold: 0.55 });
-screens.forEach(s => io.observe(s));
+/* ----- Mục đang xem (chấm điều hướng + menu do assets/js/screens.js xử lý) ----- */
+let currentScreen = "trang-chu";
+document.addEventListener("screenchange", e => { currentScreen = e.detail; });
 
 /* ----- Sách lật: Hợp đồng thành lập ----- */
 const C = DATA.contract;
@@ -458,5 +452,6 @@ $("zoom").addEventListener("click", e => { if (e.target === $("zoom") || e.targe
 
 render();
 </script>
+<script src="assets/js/screens.js"></script>
 </body>
 </html>

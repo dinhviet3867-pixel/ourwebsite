@@ -16,7 +16,7 @@
 
   /* 2. Số liệu tổng quan */
   $("bigStats").innerHTML = R.stats.map(s =>
-    `<div><dt>${s.k}</dt><dd>${s.v}<small>${s.unit}</small></dd><span class="when">${s.t}</span></div>`).join("");
+    `<div class="rv"><dt>${s.k}</dt><dd><span data-count="${s.v}">${s.v}</span><small>${s.unit}</small></dd><span class="when">${s.t}</span></div>`).join("");
 
   /* 3. Nguyên nhân tai nạn – thanh ngang, trục 0–35% */
   const C = R.causes, MAX = 35, ticks = [0, 10, 20, 30];
@@ -25,7 +25,7 @@
   const top = C.items.reduce((a, b) => (b.v > a.v ? b : a));
   $("hbars").innerHTML =
     `<li aria-hidden="true" class="grid" style="display:block">${ticks.map(t => `<i style="left:${t / MAX * 100}%"></i><span style="left:${t / MAX * 100}%">${t}%</span>`).join("")}</li>` +
-    C.items.map(it => `<li class="${it === top ? "top" : ""}">
+    C.items.map((it, i) => `<li class="${it === top ? "top" : ""}" style="--i:${i}">
         <span class="lab">${it.k}</span>
         <span class="track" tabindex="0" data-tip="<b>${pct2(it.v)}</b>${it.k}">
           <span class="fill" style="width:${it.v / MAX * 100}%"></span><span class="val">${pct2(it.v)}</span>
@@ -40,8 +40,9 @@
   $("waffle").setAttribute("aria-label", `Xe máy chiếm ${V.shareLabel} tổng số phương tiện cơ giới`);
   $("waffle").innerHTML = Array.from({ length: 100 }, (_, i) => {
     const filled = i >= 100 - V.share;   // tô từ dưới lên
-    return filled ? `<i data-tip="<b>Xe máy</b>${V.shareLabel} tổng số phương tiện cơ giới"></i>`
-                  : `<i class="rest" data-tip="<b>Phần còn lại</b>Không phân tích chi tiết"></i>`;
+    const d = `style="--i:${99 - i}"`;   // hiệu ứng tô dần từ dưới lên
+    return filled ? `<i ${d} data-tip="<b>Xe máy</b>${V.shareLabel} tổng số phương tiện cơ giới"></i>`
+                  : `<i class="rest" ${d} data-tip="<b>Phần còn lại</b>Không phân tích chi tiết"></i>`;
   }).join("");
   $("vNum").innerHTML = `&gt;${V.share}%<small>tổng số phương tiện cơ giới tại Việt Nam là xe máy</small>`;
   $("vSrc").textContent = V.source + ".";
@@ -52,7 +53,7 @@
   $("tTitle").textContent = T.title;
   $("vbars").innerHTML =
     `<div class="grid" aria-hidden="true">${[0, 20, 40, 60].map(t => `<i style="bottom:${t / TMAX * 100}%"></i><span style="bottom:${t / TMAX * 100}%;transform:translateY(50%)">${t}%</span>`).join("")}</div>` +
-    T.items.map(it => `<div class="col${it.current ? " current" : ""}" tabindex="0" data-tip="<b>${pct(it.v)}</b>${it.k}">
+    T.items.map((it, i) => `<div class="col${it.current ? " current" : ""}" style="--i:${i}" tabindex="0" data-tip="<b>${pct(it.v)}</b>${it.k}">
         <span class="val">${pct(it.v)}</span>
         <span class="fill" style="height:${it.v / TMAX * 100}%"></span>
         <span class="lab">${it.k}</span></div>`).join("");
@@ -63,7 +64,7 @@
   /* 6. Hạ tầng */
   const I = R.infra;
   $("iTitle").textContent = I.title;
-  $("iStats").innerHTML = I.stats.map(s => `<div><dt>${s.k}</dt><dd>${s.v}<small>${s.unit}</small></dd><span class="when">${I.t}</span></div>`).join("");
+  $("iStats").innerHTML = I.stats.map(s => `<div class="rv"><dt>${s.k}</dt><dd><span data-count="${s.v}">${s.v}</span><small>${s.unit}</small></dd><span class="when">${I.t}</span></div>`).join("");
   $("iText").textContent = I.text;
 
   /* 7. Thách thức */
@@ -74,7 +75,7 @@
     air: `<svg viewBox="0 0 32 32" fill="none" stroke="#DBF2FC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22a5 5 0 0 1 0-10 7 7 0 0 1 13.5 1.5A4.5 4.5 0 0 1 22 22z"/><path d="M6 27h14M23 27h3"/></svg>`
   };
   $("chal").innerHTML = R.challenges.map((c, i) =>
-    `<li><span class="ic" aria-hidden="true">${ICONS[c.icon] || ""}</span><span class="no">0${i + 1}</span><h3>${c.k}</h3><p>${c.v}</p></li>`).join("");
+    `<li class="rv"><span class="ic" aria-hidden="true">${ICONS[c.icon] || ""}</span><span class="no">0${i + 1}</span><h3>${c.k}</h3><p>${c.v}</p></li>`).join("");
 
   if (R.sources && R.sources.length) {
     $("sources").hidden = false;
@@ -100,13 +101,27 @@
   });
   document.addEventListener("focusout", () => tt.classList.remove("show"));
 
-  /* Chấm điều hướng bên phải */
-  const screens = [...document.querySelectorAll(".screen")];
-  $("dots").innerHTML = screens.map(s => `<a href="#${s.id}" aria-label="${s.dataset.label}"><span>${s.dataset.label}</span></a>`).join("");
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) document.querySelectorAll("#dots a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
-    });
-  }, { threshold: 0.55 });
-  screens.forEach(s => io.observe(s));
+  /* Hiệu ứng: thẻ hiện dần (so le) + số đếm lên khi mục xuất hiện.
+     Chấm điều hướng và class .in-view do assets/js/screens.js xử lý. */
+  document.querySelectorAll(".screen").forEach(sec =>
+    sec.querySelectorAll(".rv").forEach((el, i) => el.style.setProperty("--d", i * 90 + "ms")));
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const countUp = el => {
+    const raw = el.dataset.count;                         // ví dụ "18.371", "~9,5", "17,8"
+    const prefix = raw.match(/^[^\d]*/)[0];
+    const num = raw.slice(prefix.length);
+    const dec = (num.split(",")[1] || "").length;
+    const target = parseFloat(num.replace(/\./g, "").replace(",", "."));
+    if (still || !isFinite(target)) return;
+    const fmt = v => prefix + v.toLocaleString("vi-VN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const t0 = performance.now(), dur = 1100;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = p < 1 ? fmt(target * e) : raw;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  document.addEventListener("inview", e => e.target.querySelectorAll("[data-count]").forEach(countUp));
 })();

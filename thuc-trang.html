@@ -118,13 +118,15 @@
         <h2 id="cTitle"></h2>
       </div>
       <div class="twocol">
-        <figure class="card" style="margin:0">
+        <figure class="card rv" style="margin:0">
           <p class="chart-title">Tỷ lệ theo nguyên nhân (%)</p>
           <p class="chart-sub" id="cNote"></p>
+          <ul class="legend" style="margin:0 0 14px"><li><i class="pink"></i>Nguyên nhân hàng đầu</li><li><i></i>Các nguyên nhân còn lại trong biểu đồ</li></ul>
           <ul class="hbars" id="hbars" style="--lab:240px"></ul>
+          <p class="axis-title">Tỷ lệ (%)</p>
           <details class="tablev"><summary>Xem dạng bảng</summary><table id="cTable"></table></details>
         </figure>
-        <div class="card insight">
+        <div class="card insight rv">
           <span class="big" id="cTop"></span>
           <h3 id="cTopLabel"></h3>
           <p id="cText"></p>
@@ -147,6 +149,7 @@
             <li><i></i>Xe máy</li>
             <li><i class="rest"></i>Phần còn lại (không phân tích)</li>
           </ul>
+          <p class="note">Mỗi ô tương ứng 1% tổng số phương tiện cơ giới. Phần tô đậm thể hiện mức 90%; số liệu gốc là “trên 90%”.</p>
         </figure>
         <div>
           <p class="hero-num" id="vNum"></p>
@@ -165,13 +168,15 @@
         <h2 id="tTitle"></h2>
       </div>
       <div class="twocol">
-        <figure class="card" style="margin:0">
+        <figure class="card rv" style="margin:0">
           <p class="chart-title">Tỷ lệ đáp ứng nhu cầu vận tải công cộng tại Hà Nội (%)</p>
+          <p class="chart-sub">Đơn vị: %</p>
           <ul class="legend" style="margin:0 0 14px"><li><i class="pink"></i>Hiện trạng</li><li><i></i>Mục tiêu</li></ul>
+          <p class="axis-title y">Tỷ lệ đáp ứng (%)</p>
           <div class="vbars" id="vbars"></div>
           <details class="tablev"><summary>Xem dạng bảng</summary><table id="tTable"></table></details>
         </figure>
-        <div class="card insight">
+        <div class="card insight rv">
           <h3>Nhận xét</h3>
           <div id="tText"></div>
         </div>
@@ -189,9 +194,9 @@
       <div class="infra">
         <div>
           <dl class="bigstats" id="iStats"></dl>
-          <div class="card"><p style="margin:0" id="iText"></p></div>
+          <div class="card rv"><p style="margin:0" id="iText"></p></div>
         </div>
-        <svg viewBox="0 0 520 380" role="img" aria-label="Minh hoạ đường cao tốc và cầu vượt">
+        <svg class="rv" viewBox="0 0 520 380" role="img" aria-label="Minh hoạ đường cao tốc và cầu vượt">
           <rect width="520" height="380" fill="#BFE6F7"/>
           <path d="M0 210 Q130 150 260 190 T520 170 L520 380 L0 380 Z" fill="#9fd3ea"/>
           <circle cx="90" cy="80" r="34" fill="#FD6E88" opacity=".85"/>
@@ -230,5 +235,6 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/thuc-trang.js"></script>
+<script src="assets/js/screens.js"></script>
 </body>
 </html>

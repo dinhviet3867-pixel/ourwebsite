@@ -110,3 +110,44 @@
   .bigstats div{min-height:0}
 }
 @media (max-width:480px){.bigstats,.chal,.infra .bigstats{grid-template-columns:1fr}}
+
+/* ---------- Tên trục ---------- */
+.axis-title{margin:4px 0 0;text-align:center;font-size:.8rem;font-weight:800;opacity:.65;padding-left:var(--lab,0)}
+#tai-nan .axis-title{padding-left:240px;padding-right:64px}
+.axis-title.y{margin:0 0 8px;text-align:left;padding:0}
+@media (max-width:700px){#tai-nan .axis-title{padding-left:130px}}
+
+/* ---------- Hover ---------- */
+.bigstats div,.chal li,.card,.r-mini div{transition:transform .25s ease,box-shadow .25s ease}
+.bigstats div:hover,.chal li:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(7,45,89,.22)}
+.card:hover{box-shadow:0 14px 34px rgba(7,45,89,.14)}
+.chal li:hover .ic{transform:rotate(-6deg) scale(1.06)}
+.chal .ic{transition:transform .25s ease}
+.waffle i{transition:transform .15s ease}
+.waffle i:hover{transform:scale(1.25)}
+.vbars .col:hover .val,.vbars .col:focus-visible .val{transform:translateY(-3px)}
+.vbars .val{transition:transform .2s ease}
+
+/* ---------- Hiệu ứng khi mục xuất hiện (chỉ khi có JS: .js-anim) ---------- */
+.js-anim .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease var(--d,0ms),transform .6s ease var(--d,0ms),box-shadow .25s ease}
+.js-anim .in-view .rv{opacity:1;transform:none}
+.js-anim .in-view .bigstats div.rv:hover,.js-anim .in-view .chal li.rv:hover{transform:translateY(-6px)}
+
+.js-anim .hbars .fill{transform:scaleX(0);transform-origin:left center;transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 110ms + 250ms),filter .15s}
+.js-anim .hbars .val{opacity:0;transition:opacity .4s ease calc(var(--i,0) * 110ms + 900ms)}
+.js-anim .in-view .hbars .fill{transform:none}
+.js-anim .in-view .hbars .val{opacity:1}
+
+.js-anim .vbars .fill{transform:scaleY(0);transform-origin:bottom center;transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 160ms + 250ms),filter .15s}
+.js-anim .vbars .col .val{opacity:0;transition:opacity .4s ease calc(var(--i,0) * 160ms + 950ms),transform .2s ease}
+.js-anim .in-view .vbars .fill{transform:none}
+.js-anim .in-view .vbars .col .val{opacity:1}
+
+.js-anim .waffle i{opacity:0;transform:scale(.4);transition:opacity .3s ease calc(var(--i,0) * 12ms + 200ms),transform .3s ease calc(var(--i,0) * 12ms + 200ms)}
+.js-anim .in-view .waffle i{opacity:1;transform:none}
+.js-anim .in-view .waffle i:hover{transform:scale(1.25);transition-delay:0ms}
+
+/* Xe máy trong hình minh hoạ chạy nhẹ qua lại */
+.rhero svg use{animation:ride 2.6s ease-in-out infinite alternate}
+.rhero svg use:nth-of-type(even){animation-duration:3.2s;animation-direction:alternate-reverse}
+@keyframes ride{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
