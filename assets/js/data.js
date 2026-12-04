@@ -156,7 +156,14 @@ const DATA = {
     name: "Mũ Chất – Mũ bảo hiểm thông minh",
     desc: "Mũ bảo hiểm 3/4 đầu tích hợp camera hành trình và đèn cảnh báo, giúp người lái an toàn hơn và có bằng chứng khi cần.",
     soon: "Sắp ra mắt!!",
-    video: { text: "Xem video giới thiệu", href: "#" },   // TODO: thay "#" bằng link video
+    video: {
+      text: "Xem video giới thiệu",
+      href: "video.html",
+      title: "Video giới thiệu Mũ Chất",
+      sub: "Cùng xem Mũ Chất – Mũ bảo hiểm thông minh hoạt động như thế nào.",
+      file: "",      // Video chính thức, ví dụ: "assets/video/gioi-thieu.mp4" (để trống = chưa có video)
+      poster: ""     // Ảnh bìa (tuỳ chọn), ví dụ: "assets/video/poster.jpg"
+    },
     pins: [
       { x: 42, y: 6, t: "Camera hành trình và đèn LED cảnh báo trên đỉnh mũ" },
       { x: 19, y: 64, t: "Lớp lót mút êm, thoáng khí, tháo ra giặt được" },

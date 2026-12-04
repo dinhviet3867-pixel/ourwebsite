@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video giới thiệu – Nhóm 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/video.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Điều hướng">
+  <div class="wrap">
+    <b><a href="index.html"><img class="logo" src="assets/brand/logo.png" alt="Logo nhóm The Flexperts"><span><span id="teamName"></span><small id="teamAlias"></small></span></a></b>
+    <div class="links">
+      <a href="index.html#thong-tin-nhom">Thông tin nhóm</a>
+      <a href="index.html#thanh-vien">Thành viên</a>
+      <a href="index.html#de-tai">Đề tài</a>
+      <a href="thuc-trang.html">Thực trạng</a>
+      <a href="index.html#san-pham" class="on">Sản phẩm</a>
+      <a href="index.html#ke-hoach-giao-tiep">Kế hoạch giao tiếp</a>
+      <a href="index.html#hop-dong">Hợp đồng</a>
+      <a href="index.html#thong-diep">Thông điệp</a>
+    </div>
+  </div>
+</nav>
+
+<main class="vpage wrap">
+  <header class="vhead">
+    <span class="eyebrow">Sản phẩm · Video</span>
+    <h1 id="vTitle"></h1>
+    <p id="vSub"></p>
+  </header>
+
+  <div class="vgrid">
+    <!-- Trình phát -->
+    <section class="player" aria-label="Trình phát video">
+      <video id="player" controls playsinline preload="metadata" hidden></video>
+      <div class="empty" id="empty">
+        <span class="play" aria-hidden="true">▶</span>
+        <b>Video giới thiệu sắp được cập nhật</b>
+        <span>Trong lúc chờ, bạn có thể chọn một video từ máy để xem thử.</span>
+      </div>
+      <p class="now" id="now" hidden></p>
+    </section>
+
+    <!-- Chọn video từ máy -->
+    <aside class="side">
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" accept="video/*">
+        <span class="ic" aria-hidden="true">⬆</span>
+        <b>Chọn video từ máy tính</b>
+        <span>hoặc kéo thả file video vào đây</span>
+        <small>MP4, WebM, MOV…</small>
+      </label>
+      <p class="hint">Video bạn chọn chỉ phát trên trình duyệt của máy này và <b>không được tải lên web</b>. Người khác vào trang sẽ không thấy video đó.</p>
+      <button class="btn ghost" id="back" type="button" hidden>↺ Quay lại video chính thức</button>
+      <a class="btn" href="index.html#san-pham">← Về phần Sản phẩm</a>
+    </aside>
+  </div>
+</main>
+
+<footer class="wrap vfoot" id="foot"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/video.js"></script>
+</body>
+</html>

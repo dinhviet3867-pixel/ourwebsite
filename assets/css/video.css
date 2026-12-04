@@ -1,0 +1,37 @@
+/* ---------- Trang Video giới thiệu ---------- */
+[hidden]{display:none!important}
+.vpage{min-height:100vh;min-height:100svh;padding-top:calc(var(--nav-h) + 40px);padding-bottom:32px}
+.vhead h1{font-weight:900;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px}
+.vhead p{margin:0 0 28px;font-size:1.1rem;opacity:.85;max-width:60ch}
+
+.vgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+
+.player{position:relative;background:var(--navy);border-radius:28px;padding:14px;box-shadow:0 24px 60px rgba(7,45,89,.28)}
+.player video{display:block;width:100%;height:min(68vh,640px);background:#000;border-radius:18px;object-fit:contain}
+.empty{height:min(68vh,640px);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:var(--on-navy);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(253,110,136,.25),transparent 70%),#0a2449}
+.empty .play{width:84px;height:84px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:2rem;padding-left:6px;margin-bottom:8px;box-shadow:0 0 0 12px rgba(253,110,136,.18);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 22px rgba(253,110,136,0)}}
+.empty b{font-size:1.25rem}
+.empty span:last-child{opacity:.75;max-width:40ch}
+.now{margin:12px 6px 2px;color:var(--on-navy);font-size:.9rem;opacity:.85;overflow-wrap:anywhere}
+.now b{color:var(--pink)}
+
+.side{display:flex;flex-direction:column;gap:16px}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:240px;padding:28px;border-radius:24px;border:2.5px dashed rgba(7,45,89,.35);background:rgba(255,255,255,.6);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.drop:hover,.drop.over{background:#fff;border-color:var(--pink);transform:translateY(-2px)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .ic{width:60px;height:60px;border-radius:18px;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font-size:1.6rem;font-weight:900;margin-bottom:6px}
+.drop b{font-size:1.15rem}
+.drop small{opacity:.6}
+.drop:focus-within{outline:3px solid var(--pink);outline-offset:3px}
+.hint{margin:0;font-size:.92rem;background:rgba(253,110,136,.12);border-left:4px solid var(--pink);border-radius:0 14px 14px 0;padding:12px 14px}
+.side .btn{justify-content:center}
+
+.vfoot{padding:8px 24px 40px;font-size:.95rem}
+
+@media (max-width:900px){
+  .vgrid{grid-template-columns:1fr}
+  .player video,.empty{height:min(60vh,560px)}
+  .drop{min-height:180px}
+}
