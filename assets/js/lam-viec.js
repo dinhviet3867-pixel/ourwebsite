@@ -15,13 +15,11 @@
   /* ----- Dựng các điểm dừng ----- */
   const stopsEl = $("stops"), map = $("map"), svg = $("routes");
   stopsEl.innerHTML = J.stops.map((s, i) => {
-    const flag = i === 0 ? "Bắt đầu" : i === N - 1 ? "Đích đến" : "";
     const no = String(i + 1).padStart(2, "0");
     return `<li class="stop" style="--rot:${i % 2 ? 2 : -2}deg">
-      ${flag ? `<span class="flag">${flag}</span>` : ""}
       <figure data-full="${s.img}">
-        <img src="${s.img}" alt="Chúng mình làm việc – chặng ${i + 1}">
-        <figcaption><span class="pin"><b>${no}</b></span>${s.caption || "Chặng " + (i + 1)}</figcaption>
+        <img src="${s.img}" alt="Chúng mình làm việc – ảnh ${i + 1}">
+        <figcaption><span class="pin"><b>${no}</b></span>${s.caption || ""}</figcaption>
       </figure></li>`;
   }).join("");
   const stops = [...stopsEl.children];

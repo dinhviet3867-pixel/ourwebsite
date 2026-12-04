@@ -23,8 +23,6 @@
 .stop .pin{flex:none;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pink);display:grid;place-items:center;box-shadow:0 4px 10px rgba(253,110,136,.4)}
 .stop .pin b{transform:rotate(45deg);color:#fff;font-size:.85rem}
 .stop:nth-child(even) .pin{background:var(--navy)}
-.stop .flag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:3;background:var(--navy);color:var(--on-navy);font-weight:900;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
-.stop:last-child .flag{background:var(--pink)}
 
 /* Hiện lần lượt theo thứ tự (chỉ khi có JS) */
 .js-seq .stop{opacity:0;transform:translateY(30px) scale(.94);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
