@@ -141,6 +141,8 @@ dialog.zoom::backdrop{background:rgba(7,45,89,.88)}
 .message{min-height:calc(100svh - var(--nav-h) - 160px);display:flex;flex-direction:column;justify-content:center}
 .message blockquote{margin:0;font-size:clamp(1.8rem,5vw,3.6rem);font-weight:900;line-height:1.2;max-width:22ch;letter-spacing:-.02em}
 .message ul{margin:40px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px}
+.work-btn{align-self:flex-start;margin-top:36px;font-size:1.1rem;padding:16px 32px;box-shadow:0 10px 26px rgba(253,110,136,.35);transition:transform .2s,filter .2s}
+.work-btn:hover{transform:translateY(-3px)}
 .message li{border:1.5px solid var(--on-navy);border-radius:999px;padding:8px 18px}
 
 @media (max-width:800px){
@@ -286,6 +288,7 @@ dialog.zoom::backdrop{background:rgba(7,45,89,.88)}
         <span class="eyebrow">Thông điệp</span>
         <blockquote id="quote"></blockquote>
         <ul id="actions"></ul>
+        <a class="btn work-btn" href="lam-viec.html" id="workBtn"></a>
       </div>
     </div>
     <footer id="foot"></footer>
@@ -357,6 +360,7 @@ $("commFlow").innerHTML = CM.flow.map((f, i) => `<li><b>${i + 1}</b><div><h3>${f
 $("specs").innerHTML = P.specs.map(x=>`<div><dt>${x.v}</dt><dd>${x.l}</dd></div>`).join("");
 $("quote").textContent = "“" + DATA.quote + "”";
 $("actions").innerHTML = DATA.actions.map(a => `<li>${a}</li>`).join("");
+$("workBtn").textContent = DATA.journey.button + " →";
 $("foot").textContent = DATA.foot;
 
 /* ----- Mục đang xem (chấm điều hướng + menu do assets/js/screens.js xử lý) ----- */

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chúng mình làm việc – Nhóm 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/lam-viec.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Điều hướng">
+  <div class="wrap">
+    <b><a href="index.html"><img class="logo" src="assets/brand/logo.png" alt="Logo nhóm The Flexperts"><span><span id="teamName"></span><small id="teamAlias"></small></span></a></b>
+    <div class="links">
+      <a href="index.html#thong-tin-nhom">Thông tin nhóm</a>
+      <a href="index.html#thanh-vien">Thành viên</a>
+      <a href="index.html#de-tai">Đề tài</a>
+      <a href="thuc-trang.html">Thực trạng</a>
+      <a href="index.html#san-pham">Sản phẩm</a>
+      <a href="index.html#ke-hoach-giao-tiep">Kế hoạch giao tiếp</a>
+      <a href="index.html#hop-dong">Hợp đồng</a>
+      <a href="index.html#thong-diep">Thông điệp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header class="jhead wrap">
+    <span class="eyebrow">Hậu trường</span>
+    <h1 id="jTitle"></h1>
+    <p id="jSub"></p>
+    <a class="btn ghost" href="index.html#thong-diep">← Về trang chủ</a>
+  </header>
+
+  <section class="wrap">
+    <div class="map" id="map">
+      <svg class="routes" id="routes" aria-hidden="true">
+        <defs>
+          <marker id="arrowhead" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M1 1 L11 6 L1 11 Z" fill="#FD6E88"/>
+          </marker>
+        </defs>
+      </svg>
+      <ol class="stops" id="stops"></ol>
+    </div>
+  </section>
+
+  <footer class="wrap jfoot">
+    <a class="btn" href="index.html#thong-diep">← Về trang chủ</a>
+    <p id="foot"></p>
+  </footer>
+</main>
+
+<dialog class="jzoom" id="jzoom" aria-label="Xem ảnh phóng to">
+  <button class="btn jzoom-close" id="jzClose">Đóng ✕</button>
+  <img id="jzImg" alt="">
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/lam-viec.js"></script>
+</body>
+</html>

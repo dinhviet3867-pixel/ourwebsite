@@ -184,6 +184,24 @@ const DATA = {
     ]
   },
 
+  /* Trang "Chúng mình làm việc" (lam-viec.html) – ảnh hiện theo đúng thứ tự trong mảng */
+  journey: {
+    button: "Xem chúng mình làm việc",
+    title: "Chúng mình làm việc",
+    sub: "Hành trình thực hiện dự án “Mũ Chất, Lái Chuẩn” qua từng khoảnh khắc, theo đúng thứ tự.",
+    stops: [
+      { img: "assets/journey/anh-1.jpg", caption: "" },
+      { img: "assets/journey/anh-2.jpg", caption: "" },
+      { img: "assets/journey/anh-3.jpg", caption: "" },
+      { img: "assets/journey/anh-4.jpg", caption: "" },
+      { img: "assets/journey/anh-6.jpg", caption: "" },
+      { img: "assets/journey/anh-7.jpg", caption: "" },
+      { img: "assets/journey/anh-8.jpg", caption: "" },
+      { img: "assets/journey/anh-9.jpg", caption: "" },
+      { img: "assets/journey/anh-10.jpg", caption: "" }
+    ]
+  },
+
   quote: "Mũ chất, lái chuẩn: an toàn của bạn là niềm yên tâm của người thân.",
   actions: ["Đội mũ bảo hiểm đạt chuẩn", "Tuân thủ đèn tín hiệu", "Không dùng điện thoại khi lái xe", "Đã uống rượu bia thì không lái xe"],
   foot: "© 2026 Nhóm 9 · Môn Kỹ năng mềm"

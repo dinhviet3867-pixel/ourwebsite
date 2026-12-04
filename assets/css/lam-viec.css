@@ -1,0 +1,49 @@
+/* ---------- Trang "Chúng mình làm việc": bản đồ hành trình ---------- */
+.jhead{padding:calc(var(--nav-h) + 48px) 24px 28px}
+.jhead h1{font-weight:900;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px}
+.jhead p{margin:0 0 24px;font-size:1.15rem;max-width:56ch;opacity:.85}
+
+/* Nền "bản đồ": lưới chấm + viền nét đứt */
+.map{--card:min(250px,30vw);position:relative;padding:48px 28px 64px;border-radius:36px;
+  background:
+    radial-gradient(circle,rgba(7,45,89,.16) 1.4px,transparent 1.6px) 0 0/26px 26px,
+    rgba(255,255,255,.45);
+  border:2px dashed rgba(7,45,89,.22)}
+.routes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.route{fill:none;stroke:var(--pink);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:12 10;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-22}}
+
+.stops{list-style:none;margin:0;padding:0;position:relative;z-index:2;display:flex;flex-direction:column}
+.stop{width:var(--card);position:relative}
+.stop+.stop{margin-top:var(--overlap,-190px)}
+.stop figure{margin:0;background:#fff;padding:10px 10px 12px;border-radius:18px;box-shadow:0 16px 36px rgba(7,45,89,.22);transform:rotate(var(--rot,0deg));transition:transform .3s ease,box-shadow .3s ease;cursor:zoom-in}
+.stop figure:hover{transform:rotate(0deg) scale(1.04);box-shadow:0 24px 48px rgba(7,45,89,.3)}
+.stop img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:var(--navy)}
+.stop figcaption{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:800;font-size:.92rem}
+.stop .pin{flex:none;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pink);display:grid;place-items:center;box-shadow:0 4px 10px rgba(253,110,136,.4)}
+.stop .pin b{transform:rotate(45deg);color:#fff;font-size:.85rem}
+.stop:nth-child(even) .pin{background:var(--navy)}
+.stop .flag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:3;background:var(--navy);color:var(--on-navy);font-weight:900;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.stop:last-child .flag{background:var(--pink)}
+
+/* Hiện lần lượt theo thứ tự (chỉ khi có JS) */
+.js-seq .stop{opacity:0;transform:translateY(30px) scale(.94);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.js-seq .stop.show{opacity:1;transform:none}
+.js-seq .route-wrap{opacity:0;transition:opacity .2s}
+.js-seq .route-wrap.show{opacity:1}
+.js-seq .route-wrap.show .reveal{animation:draw .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.jfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:40px 24px 56px;font-size:.95rem}
+.jfoot p{margin:0}
+
+/* Ảnh phóng to */
+dialog.jzoom{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
+dialog.jzoom::backdrop{background:rgba(7,45,89,.9)}
+.jzoom img{position:absolute;inset:0;margin:auto;max-width:92vw;max-height:88vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#fff}
+.jzoom-close{position:fixed;top:16px;right:20px;z-index:2}
+
+@media (max-width:800px){
+  .map{--card:min(220px,58vw);padding:36px 16px 48px}
+}
+@media (prefers-reduced-motion:reduce){.route{animation:none}}
