@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;800;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/sections.css">
 <style>
 /* ---------- Mỗi mục là một màn hình riêng ---------- */
 @media (min-width:801px) and (min-height:620px){html{scroll-snap-type:y mandatory}}
@@ -84,12 +85,14 @@ button.dot.on{background:var(--pink);color:#fff;animation:none;transform:transla
 .tip.below.show{transform:translateY(24px)}.tip.above.show{transform:translateY(calc(-100% - 24px))}
 .pin-hint{display:flex;gap:10px;align-items:center;margin:0 0 22px;font-weight:500;opacity:.85}
 .pin-hint::before{content:"👆";font-size:1.2rem}
-.soon{display:inline-block;background:var(--pink);color:var(--light);border-radius:999px;padding:10px 22px;font-weight:800}
+.stage-wrap{position:relative;width:100%;max-width:min(480px,50vh);margin:0 auto}
+.soon{position:absolute;right:-10%;bottom:-3%;margin:0;font-weight:900;font-size:clamp(1rem,1.6vw,1.25rem);letter-spacing:.06em;text-transform:uppercase;color:var(--pink);transform:rotate(-6deg);text-shadow:0 2px 0 var(--light)}
+#pVideo{margin-top:4px}
 .specs{margin:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .specs div{background:var(--navy);color:var(--on-navy);border-radius:20px;padding:16px 20px}
 .specs dt{font-weight:900;font-size:1.8rem;line-height:1.1;margin:0 0 4px}
 .specs dd{margin:0}
-@media (max-width:800px){.product{grid-template-columns:1fr;gap:20px}.specs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:800px){.soon{right:0;bottom:-2%}.product{grid-template-columns:1fr;gap:20px}.specs{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- Hợp đồng: sách lật ---------- */
 .contract-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 14px}
@@ -168,13 +171,15 @@ footer{width:100%;max-width:1180px;margin:0 auto;padding:24px 24px 0;font-size:.
 
 <nav class="topnav" aria-label="Điều hướng">
   <div class="wrap">
-    <b><a href="#trang-chu"><span id="teamName"></span><small id="teamAlias"></small></a></b>
+    <b><a href="#trang-chu"><img class="logo" src="assets/brand/logo.png" alt="Logo nhóm The Flexperts"><span><span id="teamName"></span><small id="teamAlias"></small></span></a></b>
     <div class="links" id="links">
       <a href="#thong-tin-nhom">Thông tin nhóm</a>
       <a href="#thanh-vien">Thành viên</a>
       <a href="#de-tai">Đề tài</a>
+      <a href="#thuc-trang">Thực trạng</a>
       <a href="#san-pham">Sản phẩm</a>
-      <a href="#hop-dong">Hợp đồng thành lập</a>
+      <a href="#ke-hoach-giao-tiep">Kế hoạch giao tiếp</a>
+      <a href="#hop-dong">Hợp đồng</a>
       <a href="#thong-diep">Thông điệp</a>
     </div>
   </div>
@@ -226,20 +231,44 @@ footer{width:100%;max-width:1180px;margin:0 auto;padding:24px 24px 0;font-size:.
     </div>
   </section>
 
+  <section class="screen" id="thuc-trang" data-label="Thực trạng">
+    <div class="wrap">
+      <span class="eyebrow">Thực trạng</span>
+      <h2 id="rTitle"></h2>
+      <div class="pending">
+        <span class="pending-badge">Đang cập nhật</span>
+        <p id="rNote"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="screen" id="san-pham" data-label="Sản phẩm">
     <div class="wrap">
       <span class="eyebrow">Sản phẩm</span>
       <div class="product">
-        <div class="stage" id="stage"></div>
+        <div class="stage-wrap">
+          <div class="stage" id="stage"></div>
+          <p class="soon" id="pSoon"></p>
+        </div>
         <div class="pinfo">
           <span class="tag" id="pTag"></span>
           <h3 id="pName"></h3>
           <p id="pDesc"></p>
           <p class="pin-hint">Bấm vào các số trên chiếc mũ để xem chú thích từng bộ phận.</p>
-          <span class="soon" id="pSoon"></span>
+          <a class="btn" id="pVideo" href="#">▶ <span id="pVideoText"></span></a>
         </div>
       </div>
       <dl class="specs" id="specs"></dl>
+    </div>
+  </section>
+
+  <section class="screen" id="ke-hoach-giao-tiep" data-label="Kế hoạch giao tiếp">
+    <div class="wrap">
+      <span class="eyebrow">Kế hoạch giao tiếp nhóm</span>
+      <h2 id="commTitle"></h2>
+      <p class="comm-lead" id="commLead"></p>
+      <dl class="comm-stats" id="commStats"></dl>
+      <ol class="comm-flow" id="commFlow"></ol>
     </div>
   </section>
 
@@ -326,6 +355,20 @@ document.addEventListener("click", e => { if (!e.target.closest("#stage .tip")) 
 document.addEventListener("keydown", e => { if (e.key === "Escape") openPin(-1); });
 $("pTag").textContent = P.tag; $("pName").textContent = P.name; $("pDesc").textContent = P.desc;
 $("pSoon").textContent = P.soon;
+$("pVideoText").textContent = P.video.text;
+$("pVideo").href = P.video.href;
+if (P.video.href === "#") $("pVideo").addEventListener("click", e => e.preventDefault()); // chưa gắn video
+
+/* ----- Thực trạng (chờ nội dung) ----- */
+$("rTitle").textContent = DATA.reality.title;
+$("rNote").textContent = DATA.reality.note;
+
+/* ----- Kế hoạch giao tiếp nhóm ----- */
+const CM = DATA.comm;
+$("commTitle").textContent = CM.title;
+$("commLead").textContent = CM.lead;
+$("commStats").innerHTML = CM.stats.map(s => `<div class="cstat"><span class="cicon" aria-hidden="true">${s.icon}</span><dt>${s.k}</dt><dd>${s.v}</dd><small>${s.note}</small></div>`).join("");
+$("commFlow").innerHTML = CM.flow.map((f, i) => `<li><b>${i + 1}</b><div><h3>${f.k}</h3><p>${f.v}</p></div></li>`).join("");
 $("specs").innerHTML = P.specs.map(x=>`<div><dt>${x.v}</dt><dd>${x.l}</dd></div>`).join("");
 $("quote").textContent = "“" + DATA.quote + "”";
 $("actions").innerHTML = DATA.actions.map(a => `<li>${a}</li>`).join("");

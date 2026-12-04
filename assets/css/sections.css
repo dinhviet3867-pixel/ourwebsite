@@ -1,0 +1,29 @@
+/* ---------- Thực trạng (chờ nội dung) ---------- */
+.pending{border:2px dashed rgba(7,45,89,.3);border-radius:28px;min-height:min(46vh,420px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;background:rgba(255,255,255,.35)}
+.pending-badge{background:var(--pink);color:#fff;font-weight:800;border-radius:999px;padding:6px 18px;font-size:.9rem}
+.pending p{margin:0;max-width:46ch;font-size:1.1rem;opacity:.8}
+
+/* ---------- Kế hoạch giao tiếp nhóm ---------- */
+#ke-hoach-giao-tiep h2{margin-bottom:8px}
+.comm-lead{margin:0 0 28px;font-size:1.1rem;opacity:.8}
+.comm-stats{margin:0 0 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cstat{background:var(--navy);color:var(--on-navy);border-radius:24px;padding:22px 22px 20px;position:relative;overflow:hidden}
+.cstat .cicon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(219,242,252,.12);font-size:1.4rem;margin:0 0 14px}
+.cstat dt{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.cstat dd{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15}
+.cstat small{display:block;opacity:.7;font-size:.88rem}
+.cstat:nth-child(even){background:#0c3d75}
+
+.comm-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+.comm-flow li{position:relative;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:24px;padding:20px 22px}
+.comm-flow li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.9rem;z-index:1}
+.comm-flow b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:900}
+.comm-flow h3{margin:4px 0 6px;font-size:1.1rem;font-weight:900}
+.comm-flow p{margin:0;font-size:.98rem}
+.comm-flow li:last-child{background:#fff;border-color:var(--pink)}
+
+@media (max-width:900px){
+  .comm-stats{grid-template-columns:repeat(2,1fr)}
+  .comm-flow{grid-template-columns:1fr}
+  .comm-flow li:not(:last-child)::after{content:"↓";right:auto;left:38px;top:auto;bottom:-14px;transform:none}
+}

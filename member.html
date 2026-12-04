@@ -10,9 +10,10 @@
 <style>
 .profile{min-height:100vh;min-height:100svh;padding:calc(var(--nav-h) + 20px) 0 20px;display:flex;align-items:center}
 .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.photo{position:relative;width:100%;max-width:min(500px,66vh);margin:0 auto}
-.photo::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border-radius:40px;background:var(--pink);transform:rotate(-4deg)}
-.photo img{position:relative;display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:36px;border:6px solid var(--navy);background:var(--navy);box-shadow:0 30px 60px rgba(7,45,89,.3)}
+.photo{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+.photo::before{content:"";position:absolute;inset:-16px 16px 16px -16px;border-radius:40px;background:var(--pink);transform:rotate(-3deg)}
+.photo img{position:relative;display:block;width:auto;height:auto;max-width:100%;max-height:min(calc(100vh - var(--nav-h) - 80px),780px);border-radius:32px;border:6px solid var(--navy);background:var(--navy);box-shadow:0 30px 60px rgba(7,45,89,.3)}
+@supports (height:100svh){.photo img{max-height:min(calc(100svh - var(--nav-h) - 80px),780px)}}
 .photo .num{position:absolute;right:-14px;bottom:-14px;width:84px;height:84px;border-radius:50%;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font-weight:900;font-size:1.6rem;border:4px solid var(--light)}
 h1{font-weight:900;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin:2px 0 4px}
 .nick{font-size:clamp(1.05rem,1.8vw,1.3rem);font-weight:800;color:var(--navy);margin:0 0 16px}
@@ -42,7 +43,8 @@ h1{font-weight:900;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.05;letter-
 @media (max-width:860px){
   .grid{grid-template-columns:1fr}
   .idcard{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .photo{max-width:min(380px,80vw)}
+  .photo{width:min(420px,86vw)}
+  .photo img{width:100%;max-height:none}
   .profile{align-items:flex-start}
 }
 @media (max-width:480px){.idcard{grid-template-columns:1fr}.pager a{flex:1}}
@@ -52,7 +54,7 @@ h1{font-weight:900;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.05;letter-
 
 <nav class="topnav" aria-label="Điều hướng">
   <div class="wrap">
-    <b><a href="index.html"><span id="teamName"></span><small id="teamAlias"></small></a></b>
+    <b><a href="index.html"><img class="logo" src="assets/brand/logo.png" alt="Logo nhóm The Flexperts"><span><span id="teamName"></span><small id="teamAlias"></small></span></a></b>
     <div class="links" id="memberLinks"></div>
   </div>
 </nav>
@@ -83,7 +85,7 @@ if (idx < 0) {
   $("root").innerHTML = `
     <div class="grid">
       <div class="photo">
-        <img src="${m.img}" alt="Ảnh đại diện của ${m.name}">
+        <img src="${m.photo || m.img}" alt="Ảnh của ${m.name}">
         <span class="num">0${idx + 1}</span>
       </div>
       <div>
