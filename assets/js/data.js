@@ -161,7 +161,7 @@ const DATA = {
       href: "video.html",
       title: "Video giới thiệu Mũ Chất",
       sub: "Cùng xem Mũ Chất – Mũ bảo hiểm thông minh hoạt động như thế nào.",
-      file: "",      // Video chính thức, ví dụ: "assets/video/gioi-thieu.mp4" (để trống = chưa có video)
+      file: "assets/video/gioi-thieu.mp4",      // Video chính thức, ví dụ: "assets/video/gioi-thieu.mp4" (để trống = chưa có video)
       poster: ""     // Ảnh bìa (tuỳ chọn), ví dụ: "assets/video/poster.jpg"
     },
     pins: [
