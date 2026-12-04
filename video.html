@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/video.css">
+<link rel="stylesheet" href="assets/css/video.css?v=4">
 </head>
 <body>
 
@@ -27,44 +27,48 @@
   </div>
 </nav>
 
-<main class="vpage wrap">
-  <header class="vhead">
-    <span class="eyebrow">Sản phẩm · Video</span>
-    <h1 id="vTitle"></h1>
-    <p id="vSub"></p>
-  </header>
+<main class="vpage">
+  <!-- Nền trang trí: con đường có vạch kẻ chạy ngang -->
+  <div class="road" aria-hidden="true"><i></i></div>
 
-  <div class="vgrid">
-    <!-- Trình phát -->
-    <section class="player" aria-label="Trình phát video">
+  <div class="wrap vhead">
+    <a class="back" href="index.html#san-pham">← Sản phẩm</a>
+    <div>
+      <span class="eyebrow">Sản phẩm · Video</span>
+      <h1 id="vTitle"></h1>
+    </div>
+  </div>
+
+  <div class="stage3 wrap">
+    <!-- Trái: chiếc mũ -->
+    <aside class="deco left" aria-hidden="true">
+      <div class="helmet">
+        <img id="helmetImg" alt="">
+        <span class="sticker" id="soon"></span>
+      </div>
+      <p class="name" id="pName"></p>
+    </aside>
+
+    <!-- Giữa: video trong khung điện thoại -->
+    <section class="phone" aria-label="Video giới thiệu">
       <video id="player" controls playsinline preload="metadata" hidden></video>
       <div class="empty" id="empty">
         <span class="play" aria-hidden="true">▶</span>
         <b>Video giới thiệu sắp được cập nhật</b>
-        <span>Trong lúc chờ, bạn có thể chọn một video từ máy để xem thử.</span>
       </div>
-      <p class="now" id="now" hidden></p>
     </section>
 
-    <!-- Chọn video từ máy -->
-    <aside class="side">
-      <label class="drop" id="drop" for="file">
-        <input type="file" id="file" accept="video/*">
-        <span class="ic" aria-hidden="true">⬆</span>
-        <b>Chọn video từ máy tính</b>
-        <span>hoặc kéo thả file video vào đây</span>
-        <small>MP4, WebM, MOV…</small>
-      </label>
-      <p class="hint">Video bạn chọn chỉ phát trên trình duyệt của máy này và <b>không được tải lên web</b>. Người khác vào trang sẽ không thấy video đó.</p>
-      <button class="btn ghost" id="back" type="button" hidden>↺ Quay lại video chính thức</button>
-      <a class="btn" href="index.html#san-pham">← Về phần Sản phẩm</a>
+    <!-- Phải: thông số + thông điệp -->
+    <aside class="deco right">
+      <ul class="chips2" id="specs"></ul>
+      <blockquote id="quote"></blockquote>
     </aside>
   </div>
 </main>
 
 <footer class="wrap vfoot" id="foot"></footer>
 
-<script src="assets/js/data.js?v=3"></script>
-<script src="assets/js/video.js?v=3"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/video.js?v=4"></script>
 </body>
 </html>
