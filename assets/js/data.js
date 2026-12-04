@@ -206,7 +206,8 @@ const DATA = {
       { img: "assets/journey/anh-7.jpg", caption: "" },
       { img: "assets/journey/anh-8.jpg", caption: "" },
       { img: "assets/journey/anh-9.jpg", caption: "" },
-      { img: "assets/journey/anh-10.jpg", caption: "" }
+      { img: "assets/journey/anh-10.jpg", caption: "" },
+      { video: "assets/video1/video2.mp4", caption: "" }   // chặng cuối: video làm nhóm
     ]
   },
 

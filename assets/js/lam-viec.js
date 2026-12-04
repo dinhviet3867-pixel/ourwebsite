@@ -17,13 +17,17 @@
   const src = p => J.version ? `${p}?v=${J.version}` : p;   // chống bộ nhớ đệm khi thay ảnh
   stopsEl.innerHTML = J.stops.map((s, i) => {
     const no = String(i + 1).padStart(2, "0");
-    return `<li class="stop" style="--rot:${i % 2 ? 2 : -2}deg">
-      <figure data-full="${src(s.img)}">
-        <img src="${src(s.img)}" alt="Chúng mình làm việc – ảnh ${i + 1}">
+    const media = s.video
+      ? `<div class="vthumb"><video src="${src(s.video)}" muted loop playsinline autoplay preload="metadata" aria-label="Video chúng mình làm việc"></video><span class="vplay" aria-hidden="true">▶</span></div>`
+      : `<img src="${src(s.img)}" alt="Chúng mình làm việc – ảnh ${i + 1}">`;
+    return `<li class="stop${s.video ? " is-video" : ""}" style="--rot:${i % 2 ? 2 : -2}deg">
+      <figure ${s.video ? `data-video="${src(s.video)}"` : `data-full="${src(s.img)}"`}>
+        ${media}
         <figcaption><span class="pin"><b>${no}</b></span>${s.caption || ""}</figcaption>
       </figure></li>`;
   }).join("");
   const stops = [...stopsEl.children];
+  const isVid = i => stops[i].classList.contains("is-video");
 
   /* ----- Bố cục zic-zắc như bản đồ ----- */
   const WIDE = [0, .62, .12, .88, .35, 1, .08, .7, .3];   // vị trí ngang (0 = trái, 1 = phải)
@@ -32,10 +36,16 @@
     const W = stopsEl.clientWidth, c = stops[0].offsetWidth, free = Math.max(0, W - c);
     const pat = W > 700 ? WIDE : NARROW;
     const f = i => pat[i % pat.length];
-    stops.forEach((s, i) => { s.style.marginLeft = f(i) * free + "px"; });
+    // Thẻ video (khung ngang, rộng hơn) đặt giữa bản đồ; ảnh thì xếp zic-zắc
+    stops.forEach((s, i) => {
+      s.style.marginLeft = isVid(i) ? Math.max(0, W - s.offsetWidth) / 2 + "px" : f(i) * free + "px";
+    });
     // Chỉ cho các ảnh chồng nhau theo chiều dọc khi các ảnh liền kề không đè lên nhau theo chiều ngang
     let minGap = Infinity;
-    for (let i = 0; i < N - 1; i++) minGap = Math.min(minGap, Math.abs(f(i) - f(i + 1)) * free - c);
+    for (let i = 0; i < N - 1; i++) {
+      if (isVid(i) || isVid(i + 1)) continue;
+      minGap = Math.min(minGap, Math.abs(f(i) - f(i + 1)) * free - c);
+    }
     const h = stops[0].offsetHeight;
     map.style.setProperty("--overlap", minGap > 24 ? -(h * 0.38) + "px" : "64px");
     drawRoutes();
@@ -103,15 +113,25 @@
   let t;
   const relayout = () => { clearTimeout(t); t = setTimeout(layout, 60); };
   stopsEl.querySelectorAll("img").forEach(img => img.complete || img.addEventListener("load", relayout));
+  stopsEl.querySelectorAll("video").forEach(v => v.readyState >= 1 || v.addEventListener("loadedmetadata", relayout));
   addEventListener("resize", relayout);
   layout();
 
-  /* ----- Bấm vào ảnh để phóng to ----- */
+  /* ----- Bấm vào ảnh để phóng to / bấm vào video để xem có tiếng ----- */
+  const zImg = $("jzImg"), zVid = $("jzVid"), zoom = $("jzoom");
   stopsEl.addEventListener("click", e => {
     const fig = e.target.closest("figure"); if (!fig) return;
-    $("jzImg").src = fig.dataset.full; $("jzImg").alt = fig.querySelector("img").alt;
-    $("jzoom").showModal();
+    if (fig.dataset.video) {
+      zImg.hidden = true; zVid.hidden = false;
+      zVid.src = fig.dataset.video; zVid.currentTime = 0;
+      zoom.showModal(); zVid.play().catch(() => {});
+    } else {
+      zVid.hidden = true; zImg.hidden = false;
+      zImg.src = fig.dataset.full; zImg.alt = fig.querySelector("img").alt;
+      zoom.showModal();
+    }
   });
-  $("jzClose").onclick = () => $("jzoom").close();
-  $("jzoom").addEventListener("click", e => { if (e.target === $("jzoom")) $("jzoom").close(); });
+  zoom.addEventListener("close", () => { zVid.pause(); });
+  $("jzClose").onclick = () => zoom.close();
+  zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
 })();
