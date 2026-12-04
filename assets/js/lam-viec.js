@@ -14,11 +14,12 @@
 
   /* ----- Dựng các điểm dừng ----- */
   const stopsEl = $("stops"), map = $("map"), svg = $("routes");
+  const src = p => J.version ? `${p}?v=${J.version}` : p;   // chống bộ nhớ đệm khi thay ảnh
   stopsEl.innerHTML = J.stops.map((s, i) => {
     const no = String(i + 1).padStart(2, "0");
     return `<li class="stop" style="--rot:${i % 2 ? 2 : -2}deg">
-      <figure data-full="${s.img}">
-        <img src="${s.img}" alt="Chúng mình làm việc – ảnh ${i + 1}">
+      <figure data-full="${src(s.img)}">
+        <img src="${src(s.img)}" alt="Chúng mình làm việc – ảnh ${i + 1}">
         <figcaption><span class="pin"><b>${no}</b></span>${s.caption || ""}</figcaption>
       </figure></li>`;
   }).join("");

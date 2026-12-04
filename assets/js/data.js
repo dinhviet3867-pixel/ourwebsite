@@ -186,6 +186,7 @@ const DATA = {
 
   /* Trang "Chúng mình làm việc" (lam-viec.html) – ảnh hiện theo đúng thứ tự trong mảng */
   journey: {
+    version: "2",   // đổi số này mỗi khi thay ảnh để trình duyệt tải ảnh mới (tránh hiện ảnh cũ do bộ nhớ đệm)
     button: "Xem chúng mình làm việc",
     title: "Chúng mình làm việc",
     sub: "Hành trình thực hiện dự án “Mũ Chất, Lái Chuẩn” qua từng khoảnh khắc, theo đúng thứ tự.",
